@@ -1,119 +1,104 @@
+
 # Autonomous Drone Swarm Defense Simulation
 
-## Overview
+A Python-based Monte Carlo simulation exploring multi-agent navigation, obstacle avoidance, and the effectiveness of defensive checkpoints. The project is inspired by the security and governance concerns surrounding scalable autonomous weapons, including those raised in the short film *Slaughterbots*.
 
-This project implements a discrete-time Monte Carlo simulation in Python to examine multi-agent navigation and the effectiveness of perimeter-based defensive checkpoints.
+The simulation does not model weapons, explosives, or lethal targeting. Instead, it isolates benign movement and defensive interception to examine the limitations of perimeter-based defense systems.
 
-The simulation is inspired by the security and governance concerns surrounding scalable autonomous weapons, particularly those illustrated in the short film *Slaughterbots*.
+## Project Objectives
 
-Rather than modeling weapons, explosives, or lethal targeting, the project isolates benign multi-agent movement, obstacle avoidance, and defensive interception to study how different checkpoint blocking probabilities affect the number of agents reaching a designated goal.
-
-## Research Paper
-
-The accompanying research paper, written in IEEE format, presents the motivation, methodology, simulation results, limitations, and broader implications of the project.
-
-**[Read the full research paper (PDF)](./Slaughterbots__Scalable_Autonomous_Weapons_and_the_Case_for_Preemptive_Governance.pdf)**
-
-## Research Objectives
-
-The simulation aims to:
-
-- Model the movement of multiple independent agents through a two-dimensional corridor.
-- Examine how random movement and static obstacles influence navigation.
-- Evaluate the effectiveness of defensive perimeter checkpoints.
-- Quantify the relationship between checkpoint blocking probability and successful goal arrival.
-- Demonstrate the limitations of relying exclusively on perimeter-based defenses.
+- Simulate multiple agents navigating a two-dimensional corridor.
+- Model probabilistic movement and obstacle avoidance.
+- Introduce defensive checkpoints and evaluate their effectiveness.
+- Compare the probability of interception against successful goal arrival.
+- Examine the limitations of perimeter-based defenses under varying conditions.
 
 ## Simulation Configuration
 
 | Parameter | Value |
-|---|---|
+|---|---:|
 | Agents per trial | 30 |
 | Independent trials per blocking level | 20 |
-| Maximum simulation turns | 60 |
-| Corridor length | 20 units |
-| Corridor width | 12 units |
+| Maximum turns per trial | 60 |
+| Corridor dimensions | 20 × 12 |
 | Checkpoint position | x = 15 |
 | Goal position | x = 20 |
 | Forward movement probability | 80% |
 | Blocking probabilities | 0%, 25%, 50%, 75%, 90% |
-
-Three static obstacles are placed within the corridor to introduce navigation constraints.
+| Static obstacles | 3 |
 
 ## Methodology
 
-Each simulation trial follows these steps:
+The simulation uses a discrete-time, randomized movement model:
 
-1. **Initialization:** Thirty independent agents are placed at the starting boundary with randomized lateral positions.
-2. **Movement:** Agents advance probabilistically along the corridor while making random lateral movements.
-3. **Obstacle avoidance:** Agents encountering an obstacle register a collision and attempt a lateral sidestep.
-4. **Checkpoint evaluation:** Upon reaching the defensive checkpoint, each agent faces the selected blocking probability.
-5. **Outcome recording:** The simulation records whether agents reach the goal, are stopped at the checkpoint, or encounter obstacles.
+1. Agents are initialized at randomized lateral positions.
+2. Each agent moves forward with a specified probability and may also move laterally.
+3. Agents encounter static obstacles and attempt to navigate around them.
+4. Agents reaching the defensive checkpoint are subject to interception based on the assigned blocking probability.
+5. Each trial records the resulting outcomes, including successful goal arrival and checkpoint interception.
 
-The process is repeated across 20 independent trials for each of the five blocking probabilities, resulting in 100 total trials and 3,000 agent runs.
+The simulation runs 20 independent trials for each of five blocking probabilities, producing 100 trials and up to 3,000 individual agent runs. Fixed random seeds are used to support reproducibility.
 
-Fixed random seeds are used to make the simulation reproducible.
+## Metrics
 
-## Recorded Metrics
+The simulation records and compares:
 
-The program records three primary metrics:
-
-- **Goal penetration:** Percentage of agents successfully reaching the designated goal.
-- **Checkpoint interception:** Percentage of agents stopped at the defensive boundary.
-- **Obstacle collisions:** Average number of obstacle encounters per trial.
-
-The minimum and maximum goal-arrival percentages across trials are also reported to illustrate variation between simulation runs.
+- **Goal penetration:** Proportion of agents that successfully reach the goal.
+- **Checkpoint interception:** Proportion of agents intercepted at the defensive checkpoint.
+- **Obstacle collisions:** Number of collisions with static obstacles.
+- **Goal-arrival rates:** Minimum and maximum observed rates across trials.
 
 ## Running the Simulation
 
 ### Requirements
 
 - Python 3.8 or later
-- No external Python packages required
+- No external dependencies
 
-The simulation uses Python's built-in `random` and `statistics` modules.
+### Instructions
 
-### Execution
+Clone the repository:
 
-Clone or download this repository and navigate to the project directory.
+```bash
+git clone https://github.com/eentelee/slaughterbots.git
+cd slaughterbots
+```
 
-Run the following command:
+Run the simulation:
 
 ```bash
 python slaughterbots.py
 ```
 
-The program prints the average results for each checkpoint blocking probability directly to the terminal.
+The simulation uses Python's built-in `random` and `statistics` modules.
 
 ## Limitations
 
-This simulation is intentionally simplified and does not represent a realistic autonomous weapon system.
+The model is intentionally simplified and has several limitations:
 
-Its limitations include:
-
-- Agents operate independently and do not communicate or coordinate.
+- Agents do not coordinate or communicate with one another.
 - Movement is restricted to a two-dimensional integer grid.
-- Environmental conditions such as wind, altitude, and battery limitations are not modeled.
-- Obstacle avoidance uses a simplified reactive movement rule.
-- Checkpoint effectiveness is represented by a fixed probability rather than a physical interception model.
+- Environmental factors such as wind, altitude, and battery constraints are not modeled.
+- Obstacle avoidance is reactive and simplified.
+- Checkpoint effectiveness is represented by a fixed probability rather than a more complex detection and interception system.
 
-Consequently, the results should be interpreted as a conceptual exploration of perimeter interception rather than a prediction of real-world defensive performance.
+These assumptions make the simulation useful for exploring basic defensive principles, but its results should not be interpreted as predictions of real-world system performance.
 
 ## Research Context
 
-This project forms part of a broader investigation into scalable autonomous weapons, their societal implications, defensive limitations, and the need for preemptive international governance.
+This project examines the broader implications of scalable autonomous weapons and the challenges of defending against systems involving multiple autonomous agents.
 
-The research combines computational simulation, countermeasure cost comparisons, public opinion analysis, and policy recommendations informed by the Nuclear Non-Proliferation Treaty (NPT).
+The accompanying research paper discusses the simulation methodology and results alongside countermeasure cost comparisons, public opinion analysis, and policy recommendations informed by the Nuclear Non-Proliferation Treaty (NPT). It considers both the technical limitations of perimeter-based defenses and the broader case for preemptive governance.
+
+## Research Paper
+
+The accompanying paper was written in IEEE format as part of the project. It presents the motivation, methodology, simulation results, limitations, and broader implications of the work.
+
+**[Read the research paper (PDF)](./Slaughterbots__Scalable_Autonomous_Weapons_and_the_Case_for_Preemptive_Governance.pdf)**
 
 ## Authors
 
-**Entela Mirena**  
-**Marianna Argeiti**
+**Entela Mirena** and **Marianna Argeiti**
 
 George R. Brown School of Engineering and Computing  
-Rice University  
-Houston, Texas, USA
-
-## License
-
-This project is intended for educational and research purposes.
+Rice University
