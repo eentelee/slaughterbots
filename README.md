@@ -80,7 +80,7 @@ Clone or download this repository and navigate to the project directory.
 Run the following command:
 
 ```bash
-python simple_trials.py
+python slaughterbots.py
 ```
 
 The program prints the average results for each checkpoint blocking probability directly to the terminal.
