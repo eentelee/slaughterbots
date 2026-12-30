@@ -8,6 +8,12 @@ The simulation is inspired by the security and governance concerns surrounding s
 
 Rather than modeling weapons, explosives, or lethal targeting, the project isolates benign multi-agent movement, obstacle avoidance, and defensive interception to study how different checkpoint blocking probabilities affect the number of agents reaching a designated goal.
 
+## Research Paper
+
+The accompanying research paper, written in IEEE format, presents the motivation, methodology, simulation results, limitations, and broader implications of the project.
+
+**[Read the full research paper (PDF)](./Slaughterbots__Scalable_Autonomous_Weapons_and_the_Case_for_Preemptive_Governance.pdf)**
+
 ## Research Objectives
 
 The simulation aims to:
